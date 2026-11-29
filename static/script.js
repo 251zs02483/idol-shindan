@@ -36,6 +36,7 @@ form.addEventListener("submit", async function (event) {
 function showResult(data) {
   document.getElementById("result-name").textContent = data.name;
   document.getElementById("result-reading").textContent = "（" + data.reading + "）";
+  document.getElementById("result-profile").textContent = data.profile;
   document.getElementById("result-score").textContent =
     "一致度 " + data.score + " / " + data.total;
   document.getElementById("result-reason").textContent = data.reason;
