@@ -21,7 +21,7 @@ CHOICES = {
     "sport": ["野球", "サッカー"],
 }
 
-# メンバー情報（竹村さんの sport は None = 採点対象外）
+# メンバー情報（竹村の sport は None = 採点対象外）
 MEMBERS = [
     {"name": "千井野 空翔", "reading": "ちいの くうと",
      "traits": {"generation": "次世代", "style": "王道", "field": "バラエティー",
