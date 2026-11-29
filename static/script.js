@@ -43,7 +43,7 @@ function showResult(data) {
   // 同点のメンバーがいる場合だけ表示
   const tiesElement = document.getElementById("result-ties");
   if (data.ties.length > 0) {
-    tiesElement.textContent = "同点: " + data.ties.join("、") + " さんも同じ点数でした。";
+    tiesElement.textContent = "同点: " + data.ties.join("、") + " も同じ点数でした。";
   } else {
     tiesElement.textContent = "";
   }
