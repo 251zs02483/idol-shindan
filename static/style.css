@@ -261,3 +261,19 @@ button.sub-button {
 }
 [data-theme="dark"] #score-list li { border-bottom-color: #34506e; }
 [data-theme="dark"] .error { color: #ff9db1; }
+
+/* ---------- プロフィール ---------- */
+.profile {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f3f9fd;
+  border: 1px solid #d9e8f3;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+[data-theme="dark"] .profile {
+  background: #1a2b42;
+  border-color: #3d5a7a;
+}
