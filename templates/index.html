@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アイドルメンバー診断</title>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <button type="button" id="theme-toggle" class="theme-toggle"></button>
+
+  <div class="container">
+
+    <header>
+      <div class="stars">✦ ･ ｡ ✧ ｡ ･ ✦</div>
+      <div class="pearl"></div>
+      <h1>アイドルメンバー診断</h1>
+      <p class="sub">6つの質問から、あなたにぴったりのメンバーを見つけます</p>
+    </header>
+
+    <!-- 質問フォーム -->
+    <form id="quiz-form">
+
+      <fieldset class="card">
+        <legend class="question-title">Q1. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="generation" value="次世代" required><span>次世代</span></label>
+          <label class="choice"><input type="radio" name="generation" value="グループ"><span>グループ</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="question-title">Q2. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="style" value="王道" required><span>王道</span></label>
+          <label class="choice"><input type="radio" name="style" value="個性派"><span>個性派</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="question-title">Q3. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="field" value="俳優" required><span>俳優</span></label>
+          <label class="choice"><input type="radio" name="field" value="バラエティー"><span>バラエティー</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="question-title">Q4. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="area" value="東京" required><span>東京</span></label>
+          <label class="choice"><input type="radio" name="area" value="関西"><span>関西</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="question-title">Q5. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="image" value="クール" required><span>クール</span></label>
+          <label class="choice"><input type="radio" name="image" value="キュート"><span>キュート</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="question-title">Q6. どちらが好き？</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="sport" value="野球" required><span>野球</span></label>
+          <label class="choice"><input type="radio" name="sport" value="サッカー"><span>サッカー</span></label>
+        </div>
+      </fieldset>
+
+      <p id="error-message" class="error"></p>
+      <button type="submit">✧ 診断する ✧</button>
+    </form>
+
+    <!-- 結果表示（最初は隠しておく） -->
+    <section id="result" class="card hidden">
+      <p class="result-label">あなたにおすすめのメンバーは…</p>
+      <h2 id="result-name"></h2>
+      <p id="result-reading" class="reading"></p>
+      <p id="result-score" class="score-badge"></p>
+      <p id="result-reason" class="reason"></p>
+      <p id="result-ties" class="ties"></p>
+
+      <h3 class="list-title">全員のスコア</h3>
+      <ul id="score-list"></ul>
+
+      <button type="button" id="retry-button" class="sub-button">もう一度診断する</button>
+    </section>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
