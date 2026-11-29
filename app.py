@@ -110,9 +110,12 @@ def diagnose():
     if best["name"] == "竹村 実悟":
         reason += "（竹村は野球・サッカーの項目を採点しないため、5項目での判定）"
 
+    # 全員のスコアを高い順に並べ替える（同点のときは登録順のまま）
+    sorted_results = sorted(results, key=lambda r: r["score"], reverse=True)
+    
     return jsonify({"name": best["name"], "reading": best["reading"],
                     "score": best["score"], "total": best["total"],
-                    "reason": reason, "ties": ties, "all_results": results})
+                    "reason": reason, "ties": ties, "all_results": sorted_results})
 
 
 # ---------- 安全のためのヘッダーを全ページに付ける ----------
