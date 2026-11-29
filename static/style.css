@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  min-height: 100vh;
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  color: #3b4a5e;
+  line-height: 1.7;
+  /* 淡い水色から白、シルバーへのグラデーション */
+  background: linear-gradient(180deg, #e0f2fc 0%, #f6fbff 55%, #eceff4 100%);
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+/* ---------- ヘッダー ---------- */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.stars {
+  color: #a9c9e0;
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+}
+
+/* パール（真珠）の飾り */
+.pearl {
+  width: 52px;
+  height: 52px;
+  margin: 10px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #eaf6ff 45%, #c5d4e2 100%);
+  box-shadow: 0 4px 14px rgba(140, 170, 200, 0.4);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #4a7fa8;
+  letter-spacing: 0.08em;
+}
+
+.sub {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #6f8398;
+}
+
+/* ---------- カード（質問・結果の枠） ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d9e8f3;
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  margin: 0 0 16px;
+  box-shadow: 0 6px 20px rgba(150, 185, 215, 0.2);
+}
+
+.question-title {
+  font-weight: bold;
+  color: #4a7fa8;
+  padding: 0 6px;
+}
+
+/* ---------- 選択肢 ---------- */
+.choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.choice {
+  position: relative;
+  flex: 1;
+}
+
+/* 本物のラジオボタンは隠し、span を見た目のボタンにする */
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: block;
+  padding: 12px 6px;
+  text-align: center;
+  border-radius: 999px;
+  background: #f3f9fd;
+  border: 1px solid #cadff0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* 選ばれたときの見た目 */
+.choice input:checked + span {
+  background: linear-gradient(135deg, #bde2f6, #e8f5fc);
+  border-color: #7fb8dc;
+  color: #2c5a80;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(127, 184, 220, 0.45);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid #7fb8dc;
+}
+
+/* ---------- ボタン ---------- */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8ccbec, #5f9fcb);
+  box-shadow: 0 4px 14px rgba(95, 159, 203, 0.35);
+  cursor: pointer;
+}
+
+button.sub-button {
+  margin-top: 16px;
+  color: #4a7fa8;
+  background: #ffffff;
+  border: 1px solid #b9d6ea;
+  box-shadow: none;
+}
+
+/* ダークモード切替ボタン（右上に固定） */
+.theme-toggle {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: auto;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+.error {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+  text-align: center;
+  color: #c0506a;
+  font-size: 0.9rem;
+}
+
+/* ---------- 結果 ---------- */
+#result {
+  text-align: center;
+}
+
+.result-label {
+  margin: 0;
+  color: #6f8398;
+}
+
+#result h2 {
+  margin: 6px 0 0;
+  font-size: 1.9rem;
+  color: #3f77a3;
+  letter-spacing: 0.1em;
+}
+
+.reading {
+  margin: 0;
+  color: #7a8da0;
+  font-size: 0.9rem;
+}
+
+.score-badge {
+  display: inline-block;
+  margin: 12px 0 6px;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffffff, #dfeaf3);
+  border: 1px solid #c8d6e2;
+  color: #55708a;
+  font-weight: bold;
+}
+
+.reason {
+  margin: 8px 0;
+  text-align: left;
+}
+
+.ties {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #6f8398;
+}
+
+.list-title {
+  margin: 20px 0 6px;
+  font-size: 1rem;
+  color: #4a7fa8;
+}
+
+#score-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+#score-list li {
+  padding: 6px 4px;
+  border-bottom: 1px dashed #d3e2ee;
+}
+
+/* 隠すためのクラス */
+.hidden {
+  display: none;
+}
+
+/* ---------- ダークモード（夜空のイメージ） ---------- */
+[data-theme="dark"] body {
+  background: linear-gradient(180deg, #0f1b2d 0%, #16263c 55%, #1c2330 100%);
+  color: #e4edf5;
+}
+[data-theme="dark"] .card {
+  background: rgba(30, 45, 66, 0.85);
+  border-color: #34506e;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] h1,
+[data-theme="dark"] .question-title,
+[data-theme="dark"] .list-title { color: #9fd0f0; }
+[data-theme="dark"] #result h2 { color: #bfe3fa; }
+[data-theme="dark"] .sub,
+[data-theme="dark"] .reading,
+[data-theme="dark"] .result-label,
+[data-theme="dark"] .ties { color: #a9bccd; }
+[data-theme="dark"] .stars { color: #7fa6c4; }
+[data-theme="dark"] .choice span {
+  background: #1a2b42;
+  border-color: #3d5a7a;
+  color: #e4edf5;
+}
+[data-theme="dark"] .choice input:checked + span {
+  background: linear-gradient(135deg, #3f7fa8, #2d5a80);
+  border-color: #8ccbec;
+  color: #ffffff;
+}
+[data-theme="dark"] .score-badge {
+  background: linear-gradient(135deg, #2c3e55, #1f2d40);
+  border-color: #4a6684;
+  color: #d6e4f0;
+}
+[data-theme="dark"] button.sub-button {
+  background: transparent;
+  color: #9fd0f0;
+  border-color: #4a7090;
+}
+[data-theme="dark"] #score-list li { border-bottom-color: #34506e; }
+[data-theme="dark"] .error { color: #ff9db1; }
