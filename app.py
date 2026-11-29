@@ -94,6 +94,7 @@ def diagnose():
                 score += 1
                 matched.append(member_value)
         results.append({"name": member["name"], "reading": member["reading"],
+                        "profile": member["profile"],
                         "score": score, "total": total, "matched": matched})
 
     # 最高点のメンバーを集める（同点でもエラーにならない）
@@ -114,6 +115,7 @@ def diagnose():
     sorted_results = sorted(results, key=lambda r: r["score"], reverse=True)
     
     return jsonify({"name": best["name"], "reading": best["reading"],
+                    "profile": best["profile"],
                     "score": best["score"], "total": best["total"],
                     "reason": reason, "ties": ties, "all_results": sorted_results})
 
