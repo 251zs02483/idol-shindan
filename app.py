@@ -104,7 +104,7 @@ def diagnose():
 
     # おすすめ理由
     if best["matched"]:
-        reason = "あなたの回答のうち「" + "」「".join(best["matched"]) + "」が一致しました。"
+         reason = "「" + "」「".join(best["matched"]) + "」があなたの回答と一致しました"
     else:
         reason = "一致する項目はありませんでしたが、最も近いメンバーです。"
     if best["name"] == "竹村 実悟":
