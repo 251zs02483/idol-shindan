@@ -23,22 +23,22 @@ CHOICES = {
 
 # メンバー情報（竹村の sport は None = 採点対象外）
 MEMBERS = [
-    {"name": "千井野 空翔", "reading": "ちいの くうと",
+    {"name": "千井野 空翔", "reading": "ちいの くうと", "profile":"次世代を引っ張る存在",
      "traits": {"generation": "次世代", "style": "王道", "field": "バラエティー",
                 "area": "東京", "image": "クール", "sport": "野球"}},
-    {"name": "田仲 陽成", "reading": "たなか ひなり",
+    {"name": "田仲 陽成", "reading": "たなか ひなり", "profile":"令和のケンティー",
      "traits": {"generation": "次世代", "style": "王道", "field": "俳優",
                 "area": "東京", "image": "キュート", "sport": "サッカー"}},
-    {"name": "深田 竜生", "reading": "ふかだ りゅうせい",
+    {"name": "深田 竜生", "reading": "ふかだ りゅうせい", "profile":"ACEsのメンバー",
      "traits": {"generation": "エース", "style": "王道", "field": "俳優",
                 "area": "東京", "image": "クール", "sport": "サッカー"}},
-    {"name": "濱出 顕斗", "reading": "はまで けんと",
+    {"name": "濱出 顕斗", "reading": "はまで けんと", "profile":"愛称はハマケン",
      "traits": {"generation": "次世代", "style": "個性派", "field": "バラエティー",
                 "area": "関西", "image": "クール", "sport": "サッカー"}},
-    {"name": "竹村 実悟", "reading": "たけむら まさと",
+    {"name": "竹村 実悟", "reading": "たけむら まさと", "profile":"特技「度胸」",
      "traits": {"generation": "次世代", "style": "個性派", "field": "バラエティー",
                 "area": "東京", "image": "キュート", "sport": None}},
-    {"name": "真弓 孟之", "reading": "まゆみ たけゆき",
+    {"name": "真弓 孟之", "reading": "まゆみ たけゆき", "profile":"憧れの先輩は村上信五",
      "traits": {"generation": "エース", "style": "王道", "field": "バラエティー",
                 "area": "関西", "image": "キュート", "sport": "サッカー"}},
 ]
