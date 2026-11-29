@@ -13,7 +13,7 @@ APP_PASSWORD = os.environ.get("APP_PASSWORD", "test1234")
 
 # 回答として許可する値（これ以外はエラーにする）
 CHOICES = {
-    "generation": ["次世代", "グループ"],
+    "generation": ["次世代", "エース"],
     "style": ["王道", "個性派"],
     "field": ["俳優", "バラエティー"],
     "area": ["東京", "関西"],
@@ -30,7 +30,7 @@ MEMBERS = [
      "traits": {"generation": "次世代", "style": "王道", "field": "俳優",
                 "area": "東京", "image": "キュート", "sport": "サッカー"}},
     {"name": "深田 竜生", "reading": "ふかだ りゅうせい",
-     "traits": {"generation": "グループ", "style": "王道", "field": "俳優",
+     "traits": {"generation": "エース", "style": "王道", "field": "俳優",
                 "area": "東京", "image": "クール", "sport": "サッカー"}},
     {"name": "濱出 顕斗", "reading": "はまで けんと",
      "traits": {"generation": "次世代", "style": "個性派", "field": "バラエティー",
@@ -39,7 +39,7 @@ MEMBERS = [
      "traits": {"generation": "次世代", "style": "個性派", "field": "バラエティー",
                 "area": "東京", "image": "キュート", "sport": None}},
     {"name": "真弓 孟之", "reading": "まゆみ たけゆき",
-     "traits": {"generation": "グループ", "style": "王道", "field": "バラエティー",
+     "traits": {"generation": "エース", "style": "王道", "field": "バラエティー",
                 "area": "関西", "image": "キュート", "sport": "サッカー"}},
 ]
 
@@ -108,7 +108,7 @@ def diagnose():
     else:
         reason = "一致する項目はありませんでしたが、最も近いメンバーです。"
     if best["name"] == "竹村 実悟":
-        reason += "（竹村さんは野球・サッカーの項目を採点しないため、5項目での判定です）"
+        reason += "（竹村は野球・サッカーの項目を採点しないため、5項目での判定）"
 
     return jsonify({"name": best["name"], "reading": best["reading"],
                     "score": best["score"], "total": best["total"],
